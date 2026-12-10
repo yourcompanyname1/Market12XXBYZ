@@ -7,8 +7,6 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Ruslan Display: устав XI–XVI вв., кириллица + латиница — заголовки и названия.
-       EB Garamond: основной текст, кириллица + греческий. -->
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ruslan+Display&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/styles.css">
@@ -63,9 +61,43 @@
     </div>
   </section>
 
-  <!-- Пустой экран, в центре которого живёт карточка лота -->
-  <section class="void" aria-label="Торговый лот">
-    <article class="lot" id="lot-card"></article>
+  <!-- Лот пшеницы: максимально влево под конвейером -->
+  <div class="lot-row">
+    <article class="lot lot--corner" id="lot-card"></article>
+  </div>
+
+  <!-- Нижний раздел: профиль слева, пустой поиск справа -->
+  <section class="market" aria-label="Профиль и поиск по рынку">
+
+    <aside class="profile-col">
+      <a class="profile-photo" href="profile.html" aria-label="Открыть профиль участника">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="3.6"/>
+          <path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>
+        </svg>
+        <span class="photo-hint">открыть профиль</span>
+      </a>
+
+      <a class="profile-info" href="profile.html" aria-label="Открыть профиль участника">
+        <span class="profile-name" id="profile-name">Гость</span>
+        <span class="profile-balance"><b id="profile-balance">0</b> номисм</span>
+        <span class="profile-role" id="profile-role">не выбран</span>
+      </a>
+
+      <button class="logout-btn" id="logout-btn" hidden>Выйти</button>
+    </aside>
+
+    <div class="market-col">
+      <form class="search" id="market-search">
+        <input id="search-input" type="search" placeholder="Найти товар, купца или лот…"
+               aria-label="Поиск по рынку" autocomplete="off">
+        <button type="submit" class="search-btn">Поиск</button>
+      </form>
+
+      <div class="search-empty" aria-hidden="true"></div>
+    </div>
+
   </section>
 
   <footer class="footer">
@@ -84,6 +116,7 @@
         <nav class="footer-links">
           <a href="#types">Типы товаров</a>
           <a href="#ribbon">Популярные предложения</a>
+          <a href="profile.html">Профиль</a>
           <a href="#top">Наверх</a>
         </nav>
       </div>
@@ -98,6 +131,17 @@
 
     <p class="footer-copy">Лето 6734 от сотворения мира · Рынок Константинополя</p>
   </footer>
+
+  <!-- Затемнение + островок входа/регистрации -->
+  <div class="auth-overlay" id="auth-overlay" hidden>
+    <div class="auth-island" role="dialog" aria-modal="true" aria-label="Вход на рынок">
+      <button class="auth-close" id="auth-close" aria-label="Закрыть без входа">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="auth-body"></div>
+    </div>
+  </div>
 
   <script src="js/app.js"></script>
 </body>

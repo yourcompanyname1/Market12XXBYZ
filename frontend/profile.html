@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свиток участника · Рынок Константинополя</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ruslan+Display&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="profile-page">
+
+  <header class="topbar topbar--slim">
+    <a class="back-link" href="index.html">← На рынок</a>
+    <h1>Свиток участника</h1>
+  </header>
+
+  <main class="profile-main">
+
+    <section class="panel profile-card">
+      <div class="profile-avatar" aria-label="Фото профиля (заглушка)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="3.6"/>
+          <path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>
+        </svg>
+      </div>
+
+      <div class="profile-identity">
+        <h2 id="p-name">Гость</h2>
+        <p class="profile-role-line">Роль: <b id="p-role">не выбран</b></p>
+        <p class="profile-seal">Печать <span id="p-seal">—</span> · <span id="p-row">—</span></p>
+        <p class="profile-seal" id="p-license-line" hidden>Лицензия на торговлю: <span id="p-license">—</span></p>
+        <button class="logout-btn" id="p-logout" hidden>Выйти</button>
+      </div>
+
+      <div class="profile-balance-box">
+        <span class="fact-label">Баланс</span>
+        <span class="balance-big"><b id="p-balance">0</b> номисм</span>
+      </div>
+    </section>
+
+    <p class="search-note" id="p-guest-note" hidden></p>
+
+    <section class="panel">
+      <h2 class="center">Лоты участника</h2>
+      <div id="p-lots" class="p-lots"></div>
+      <p class="search-note" id="p-lots-note" hidden></p>
+    </section>
+
+    <section class="panel">
+      <h2 class="center">Записи свитка</h2>
+      <ul id="p-ledger" class="ledger"></ul>
+      <p class="search-note" id="p-ledger-note" hidden></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Часы торговли</h3>
+        <p>Рассвет — открытие рядов</p>
+        <p>Полдень — торг и менялы</p>
+        <p>Вечерня — закрытие ворот</p>
+      </div>
+
+      <div class="footer-center">
+        <h2>Рынок Константинополя</h2>
+        <p class="footer-line">Торговые ряды у Золотого Рога · от рассвета до вечерней молитвы</p>
+        <nav class="footer-links">
+          <a href="index.html">На рынок</a>
+          <a href="index.html#types">Типы товаров</a>
+          <a href="index.html#ribbon">Популярные предложения</a>
+        </nav>
+      </div>
+
+      <div class="footer-col right">
+        <h3>Гильдия купцов</h3>
+        <p>Пристань Золотого Рога, ряд 7</p>
+        <p>Спросить менялу кир-Андрея</p>
+        <p>Печать эпарха · лето 6734</p>
+      </div>
+    </div>
+
+    <p class="footer-copy">Лето 6734 от сотворения мира · Рынок Константинополя</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
