@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рынок Константинополя</title>
+  <link rel="icon" type="image/x-icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Ruslan+Display&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="topbar" id="top">
+    <h1>Рынок Константинополя</h1>
+    <p class="subtitle">XIII век · учёт товаров и сроков годности</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Войти как:</h2>
+      <div class="roles">
+        <button class="role role-purple" data-name="Эпарх"   data-role="разработчик">Эпарх<small>разработчик</small></button>
+        <button class="role role-blue"   data-name="Легарий" data-role="администратор">Легарий<small>администратор</small></button>
+        <button class="role role-yellow" data-name="Астой"   data-role="продавец">Астой<small>продавец</small></button>
+        <button class="role role-green"  data-name="Федот"   data-role="покупатель">Федот<small>покупатель</small></button>
+      </div>
+      <p id="greeting" class="greeting">Роль не выбрана</p>
+    </section>
+
+    <section class="panel" id="types">
+      <h2 class="center">Типы товаров</h2>
+      <div id="categories" class="categories"></div>
+    </section>
+  </main>
+
+  <section class="ribbon" id="ribbon" tabindex="0" aria-label="Популярные предложения">
+    <div class="ribbon-head">
+      <h2 class="ribbon-title">Популярные предложения</h2>
+    </div>
+
+    <div class="ribbon-body">
+      <button id="ribbon-prev" class="nav" aria-label="Листать назад">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+
+      <div class="window" id="ribbon-window">
+        <div class="track" id="ribbon-track"></div>
+      </div>
+
+      <button id="ribbon-next" class="nav" aria-label="Листать вперёд">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="ribbon-controls">
+      <input type="range" id="ribbon-slider" min="0" max="1000" step="1" value="0"
+             aria-label="Позиция ленты">
+    </div>
+  </section>
+
+ <section class="market" aria-label="Профиль и поиск по рынку">
+
+    <aside class="profile-col">
+      <a class="profile-photo" href="profile.html" aria-label="Открыть профиль участника">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="3.6"/>
+          <path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>
+        </svg>
+        <span class="photo-hint">открыть профиль</span>
+      </a>
+
+      <a class="profile-info" href="profile.html" aria-label="Открыть профиль участника">
+        <span class="profile-name" id="profile-name">Гость</span>
+        <span class="profile-balance"><b id="profile-balance">0</b> дукатов</span>
+        <span class="profile-role" id="profile-role">не выбран</span>
+      </a>
+
+      <button class="logout-btn" id="logout-btn" hidden>Выйти</button>
+    </aside>
+
+    <div class="market-col">
+      <form class="search" id="market-search">
+        <input id="search-input" type="search" placeholder="Найти товар, купца или лот…"
+               aria-label="Поиск по рынку" autocomplete="off">
+        <button type="submit" class="search-btn">Поиск</button>
+      </form>
+
+      <a class="market-link" href="market.html">Торговые ряды · все размещённые товары</a>
+
+      <div id="imperial-box" class="imperial-box"></div>
+
+      <div id="search-results" class="search-results"></div>
+
+      <div class="admin-controls">
+        <button id="add-npc-btn" class="admin-btn" type="button">+ Добавить участника (НПС)</button>
+        <button id="clear-db-btn" class="admin-btn admin-btn--danger" type="button">Очистить базу рынка</button>
+      </div>
+    </div>
+
+  </section>
+  <div id="search-results" class="search-results-grid">
+  </div>
+
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Часы торговли</h3>
+        <p>Рассвет — открытие рядов</p>
+        <p>Полдень — торг и менялы</p>
+        <p>Вечерня — закрытие ворот</p>
+      </div>
+
+      <div class="footer-center">
+        <h2>Рынок Константинополя</h2>
+        <p class="footer-line">Торговые ряды у Золотого Рога · от рассвета до вечерней молитвы</p>
+        <p class="footer-line">Свиток ведёт гильдия купцов и менял · меры и печати поверены эпархом</p>
+        <nav class="footer-links">
+          <a href="#types">Типы товаров</a>
+          <a href="#ribbon">Популярные предложения</a>
+          <a href="profile.html">Профиль</a>
+          <a href="#top">Наверх</a>
+        </nav>
+      </div>
+
+      <div class="footer-col right">
+        <h3>Гильдия купцов</h3>
+        <p>Пристань Золотого Рога, ряд 7</p>
+        <p>Спросить менялу кир-Андрея</p>
+        <p>Печать эпарха · лето 6734</p>
+      </div>
+    </div>
+
+    <p class="footer-copy">Лето 6734 от сотворения мира · Рынок Константинополя</p>
+  </footer>
+  <div id="welcome-overlay" class="welcome-overlay" hidden>
+    <div class="welcome-island" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <h2 class="welcome-title" id="welcome-title">Ворота рынка открыты</h2>
+      <p class="welcome-sub">Выберите роль, чтобы войти в свиток, или осмотрите ряды как гость.</p>
+      <div class="welcome-roles" id="welcome-roles"></div>
+      <button id="welcome-guest" class="welcome-guest" type="button">Войти как гость</button>
+    </div>
+  </div>
+
+  <div class="auth-overlay" id="auth-overlay" hidden>
+    <div class="auth-island" role="dialog" aria-modal="true" aria-label="Вход на рынок">
+      <button class="auth-close" id="auth-close" aria-label="Закрыть без входа">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+             stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div id="auth-body"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/trade.js"></script>
+  <script src="js/npcs.js"></script>
+  <script src="js/buy.js"></script>
+
+  
+</body>
+</html>

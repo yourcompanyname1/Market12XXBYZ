@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Торговые ряды · Рынок Константинополя</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Ruslan+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body id="top">
+
+  <header class="topbar topbar--slim">
+    <a class="back-link" href="index.html">← На рынок</a>
+    <h1>Торговые ряды</h1>
+  </header>
+
+  <div class="market-page">
+
+    <div class="market-top">
+      <form id="market-search" class="search">
+        <input type="search" placeholder="Поиск по товарам и купцам…"
+               aria-label="Поиск по рядам" autocomplete="off">
+        <button class="search-btn" type="submit">Найти</button>
+      </form>
+      <a class="profile-jump" href="profile.html" title="Свиток участника" aria-label="Перейти в профиль">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="3.6"/>
+          <path d="M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="market-layout">
+
+      <aside class="filters">
+        <h2>Фильтры</h2>
+
+        <section class="filter-block">
+          <h3>Тип товара</h3>
+          <div id="filter-cats" class="filter-cats"></div>
+        </section>
+
+        <section class="filter-block">
+          <h3>Цена, дукаты</h3>
+          <div class="range-row">
+            <input id="price-min" type="number" min="0" step="0.1" placeholder="от" aria-label="Цена от">
+            <input id="price-max" type="number" min="0" step="0.1" placeholder="до" aria-label="Цена до">
+          </div>
+        </section>
+
+        <section class="filter-block">
+          <h3>Количество</h3>
+          <div class="range-row">
+            <input id="qty-min" type="number" min="0" placeholder="от" aria-label="Количество от">
+            <input id="qty-max" type="number" min="0" placeholder="до" aria-label="Количество до">
+          </div>
+        </section>
+
+        <section class="filter-block">
+          <h3>Режим</h3>
+          <div class="mode-switch">
+            <button id="mode-goods" class="active" type="button">Базовый · товары купцов</button>
+            <button id="mode-sellers" type="button">Все купцы</button>
+          </div>
+        </section>
+
+        <button id="filter-reset" class="filter-reset" type="button">Сбросить фильтры</button>
+      </aside>
+
+      <section class="market-grid-wrap">
+        <div id="market-grid" class="market-grid"></div>
+        <p id="market-empty" class="market-empty" hidden>По этим условиям на ряду ничего не выставлено.</p>
+      </section>
+
+    </div>
+
+    <section class="panel chronicle-panel">
+      <h2>Торговая летопись</h2>
+      <ul class="ledger" id="chronicle"></ul>
+    </section>
+
+    <section class="panel chronicle-panel" id="my-purchases-panel" hidden>
+      <h2>Купленные товары</h2>
+      <ul class="ledger" id="my-purchases"></ul>
+      <p class="search-note" id="my-purchases-note" hidden></p>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>Гильдия купцов</h3>
+        <p>Пристань Золотого Рога, ряд 7</p>
+        <p>Спросить менялу кир-Андрея</p>
+      </div>
+
+      <div class="footer-center">
+        <h2>Рынок Константинополя</h2>
+        <p class="footer-line">Торговые ряды у Золотого Рога · от рассвета до вечерней молитвы</p>
+        <nav class="footer-links">
+          <a href="index.html">На рынок</a>
+          <a href="index.html#types">Типы товаров</a>
+          <a href="profile.html">Профиль</a>
+          <a href="#top">Наверх</a>
+        </nav>
+      </div>
+
+      <div class="footer-col right">
+        <h3>Печать эпарха · лето 6734</h3>
+        <p>Меры и печати поверены</p>
+        <p>Казённый торг идёт по всемирным часам</p>
+      </div>
+    </div>
+
+    <p class="footer-copy">Лето 6734 от сотворения мира · Рынок Константинополя</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/trade.js"></script>
+  <script src="js/npcs.js"></script>
+  <script src="js/buy.js"></script>
+  <script src="js/market.js"></script>
+</body>
+</html>
